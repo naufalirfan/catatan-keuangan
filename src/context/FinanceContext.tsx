@@ -794,6 +794,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     };
     setUser(demoUser);
     if (typeof window !== 'undefined') {
+      localStorage.removeItem('kashfolio_explicit_logout');
       localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(demoUser));
       saveUserSession(demoUser);
     }
@@ -824,6 +825,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     setTransactions([]);
     setAccounts([]);
     if (typeof window !== 'undefined') {
+      localStorage.setItem('kashfolio_explicit_logout', '1');
       localStorage.removeItem(STORAGE_KEYS.USER);
       clearUserSession();
     }

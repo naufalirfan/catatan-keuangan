@@ -7,6 +7,7 @@ import { Capacitor } from '@capacitor/core';
 import Navbar from '@/components/Navbar';
 import BottomNav from '@/components/BottomNav';
 import PlanModal from '@/components/PlanModal';
+import { showBannerAd } from '@/lib/admob';
 import { 
   ShieldCheck, 
   Bot, 
@@ -35,6 +36,13 @@ export default function AuthGate({ children }: AuthGateProps) {
     const native = Capacitor.isNativePlatform() || (typeof navigator !== 'undefined' && navigator.userAgent.includes('KashFolioApp'));
     setIsNative(native);
   }, []);
+
+  // Display AdMob banner ad when authenticated on native Android
+  useEffect(() => {
+    if (isAuthenticated) {
+      showBannerAd();
+    }
+  }, [isAuthenticated]);
 
   // Initialize Google Identity Services if client id is present
   useEffect(() => {
@@ -91,6 +99,15 @@ export default function AuthGate({ children }: AuthGateProps) {
     pathname?.startsWith('/delete-data') ||
     pathname === '/auth/callback' ||
     pathname?.startsWith('/auth/callback');
+
+  // Auto-enter Guest Mode on first launch so new users can start tracking immediately
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated && !isPublicRoute && typeof window !== 'undefined') {
+      if (!localStorage.getItem('kashfolio_explicit_logout')) {
+        loginAsDemo();
+      }
+    }
+  }, [isLoading, isAuthenticated, isPublicRoute, loginAsDemo]);
 
   if (isPublicRoute) {
     return <main className="flex-1 min-h-screen">{children}</main>;

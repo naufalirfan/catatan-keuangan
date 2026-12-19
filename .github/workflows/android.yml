@@ -20,8 +20,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies & sync Capacitor
+        run: |
+          npm ci
+          mkdir -p out
+          npx cap sync android
 
       - name: Build Android Release AAB & APK
         working-directory: android

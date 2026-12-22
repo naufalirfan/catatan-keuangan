@@ -7,7 +7,6 @@ import { Capacitor } from '@capacitor/core';
 import Navbar from '@/components/Navbar';
 import BottomNav from '@/components/BottomNav';
 import PlanModal from '@/components/PlanModal';
-import { showBannerAd } from '@/lib/admob';
 import { 
   ShieldCheck, 
   Bot, 
@@ -36,13 +35,6 @@ export default function AuthGate({ children }: AuthGateProps) {
     const native = Capacitor.isNativePlatform() || (typeof navigator !== 'undefined' && navigator.userAgent.includes('KashFolioApp'));
     setIsNative(native);
   }, []);
-
-  // Display AdMob banner ad when authenticated on native Android
-  useEffect(() => {
-    if (isAuthenticated) {
-      showBannerAd();
-    }
-  }, [isAuthenticated]);
 
   // Initialize Google Identity Services if client id is present
   useEffect(() => {

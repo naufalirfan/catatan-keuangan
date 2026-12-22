@@ -163,17 +163,22 @@ public class KashFolioNotificationService extends NotificationListenerService {
                 lower.contains("shopeefood") || lower.contains("grabfood") || lower.contains("resto") ||
                 lower.contains("cafe") || lower.contains("warung") || lower.contains("indomaret") ||
                 lower.contains("alfamart") || lower.contains("makan")) {
-            return "Makanan & Minuman";
+            return "Makan";
         }
         if (lower.contains("goride") || lower.contains("gocar") || lower.contains("grab") ||
                 lower.contains("pertamina") || lower.contains("bensin") || lower.contains("parkir") ||
                 lower.contains("tol") || lower.contains("kai")) {
-            return "Transportasi";
+            return "Transport";
         }
         if (lower.contains("pln") || lower.contains("listrik") || lower.contains("pulsa") ||
                 lower.contains("paket data") || lower.contains("telkomsel") || lower.contains("indihome") ||
                 lower.contains("pdam") || lower.contains("tagihan")) {
             return "Tagihan";
+        }
+        if (lower.contains("netflix") || lower.contains("spotify") || lower.contains("bioskop") ||
+                lower.contains("xxi") || lower.contains("cgv") || lower.contains("cinema") ||
+                lower.contains("game") || lower.contains("steam") || lower.contains("youtube")) {
+            return "Hiburan";
         }
         if (lower.contains("shopee") || lower.contains("tokopedia") || lower.contains("lazada") ||
                 lower.contains("tiktok") || lower.contains("blibli")) {

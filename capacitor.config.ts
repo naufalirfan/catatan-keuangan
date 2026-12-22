@@ -6,10 +6,6 @@ const config: CapacitorConfig = {
   webDir: 'out',
   server: {
     androidScheme: 'https',
-    // Redirect API calls to the live Vercel deployment
-    // so server-side routes (AI, parse, etc.) still work in the APK
-    url: 'https://catatan-keuangan-nfl.vercel.app',
-    allowNavigation: ['catatan-keuangan-nfl.vercel.app'],
     cleartext: false,
   },
   android: {

@@ -62,24 +62,18 @@ export const DEFAULT_ACCOUNTS: Account[] = [
 ];
 
 export const DEFAULT_CATEGORIES: Category[] = [
-  // Expense
-  { id: 'cat-food', name: 'Makanan & Minuman', type: 'expense', icon: 'UtensilsCrossed', color: '#F97316' },
-  { id: 'cat-transport', name: 'Transportasi & Bensin', type: 'expense', icon: 'Car', color: '#3B82F6' },
-  { id: 'cat-groceries', name: 'Belanja & Kebutuhan', type: 'expense', icon: 'ShoppingBag', color: '#EC4899' },
-  { id: 'cat-bills', name: 'Tagihan, Listrik & Wifi', type: 'expense', icon: 'Zap', color: '#EAB308' },
-  { id: 'cat-entertainment', name: 'Hiburan & Liburan', type: 'expense', icon: 'Film', color: '#8B5CF6' },
-  { id: 'cat-health', name: 'Kesehatan & Obat', type: 'expense', icon: 'HeartPulse', color: '#EF4444' },
-  { id: 'cat-education', name: 'Edukasi & Kursus', type: 'expense', icon: 'GraduationCap', color: '#06B6D4' },
-  { id: 'cat-charity', name: 'Zakat, Infaq & Sedekah', type: 'expense', icon: 'HandHeart', color: '#14B8A6' },
-  { id: 'cat-other-exp', name: 'Pengeluaran Lainnya', type: 'expense', icon: 'MoreHorizontal', color: '#64748B' },
+  // Expense (6 kategori inti)
+  { id: 'cat-food', name: 'Makan', type: 'expense', icon: 'UtensilsCrossed', color: '#F97316' },
+  { id: 'cat-transport', name: 'Transport', type: 'expense', icon: 'Car', color: '#3B82F6' },
+  { id: 'cat-groceries', name: 'Belanja', type: 'expense', icon: 'ShoppingBag', color: '#EC4899' },
+  { id: 'cat-bills', name: 'Tagihan', type: 'expense', icon: 'Zap', color: '#EAB308' },
+  { id: 'cat-entertainment', name: 'Hiburan', type: 'expense', icon: 'Film', color: '#8B5CF6' },
+  { id: 'cat-other-exp', name: 'Lainnya', type: 'expense', icon: 'MoreHorizontal', color: '#64748B' },
 
-  // Income
-  { id: 'cat-salary', name: 'Gaji Bulanan', type: 'income', icon: 'BadgeDollarSign', color: '#10B981' },
-  { id: 'cat-freelance', name: 'Freelance & Side Job', type: 'income', icon: 'Laptop', color: '#06B6D4' },
-  { id: 'cat-business', name: 'Bisnis & Penjualan', type: 'income', icon: 'Store', color: '#8B5CF6' },
-  { id: 'cat-investment-inc', name: 'Dividen & Investasi', type: 'income', icon: 'TrendingUp', color: '#10B981' },
-  { id: 'cat-gift', name: 'Hadiah / THR / Bonus', type: 'income', icon: 'Gift', color: '#F59E0B' },
-  { id: 'cat-other-inc', name: 'Pemasukan Lainnya', type: 'income', icon: 'MoreHorizontal', color: '#64748B' },
+  // Income (3 kategori inti)
+  { id: 'cat-salary', name: 'Gaji', type: 'income', icon: 'BadgeDollarSign', color: '#10B981' },
+  { id: 'cat-gift', name: 'Bonus / Hadiah', type: 'income', icon: 'Gift', color: '#F59E0B' },
+  { id: 'cat-other-inc', name: 'Pemasukan Lain', type: 'income', icon: 'MoreHorizontal', color: '#64748B' },
 ];
 
 export const getInitialTransactions = (userId: string = 'demo-user'): Transaction[] => {
@@ -96,7 +90,7 @@ export const getInitialTransactions = (userId: string = 'demo-user'): Transactio
       user_id: userId,
       type: 'income',
       amount: 12500000,
-      category: 'Gaji Bulanan',
+      category: 'Gaji',
       category_icon: 'BadgeDollarSign',
       category_color: '#10B981',
       account_id: 'acc-bca',
@@ -111,7 +105,7 @@ export const getInitialTransactions = (userId: string = 'demo-user'): Transactio
       user_id: userId,
       type: 'expense',
       amount: 45000,
-      category: 'Makanan & Minuman',
+      category: 'Makan',
       category_icon: 'UtensilsCrossed',
       category_color: '#F97316',
       account_id: 'acc-gopay',
@@ -126,7 +120,7 @@ export const getInitialTransactions = (userId: string = 'demo-user'): Transactio
       user_id: userId,
       type: 'expense',
       amount: 150000,
-      category: 'Transportasi & Bensin',
+      category: 'Transport',
       category_icon: 'Car',
       category_color: '#3B82F6',
       account_id: 'acc-mandiri',
@@ -141,7 +135,7 @@ export const getInitialTransactions = (userId: string = 'demo-user'): Transactio
       user_id: userId,
       type: 'expense',
       amount: 385000,
-      category: 'Tagihan, Listrik & Wifi',
+      category: 'Tagihan',
       category_icon: 'Zap',
       category_color: '#EAB308',
       account_id: 'acc-bca',
@@ -156,9 +150,9 @@ export const getInitialTransactions = (userId: string = 'demo-user'): Transactio
       user_id: userId,
       type: 'income',
       amount: 2500000,
-      category: 'Freelance & Side Job',
-      category_icon: 'Laptop',
-      category_color: '#06B6D4',
+      category: 'Bonus / Hadiah',
+      category_icon: 'Gift',
+      category_color: '#F59E0B',
       account_id: 'acc-bca',
       account_name: 'BCA Prioritas',
       date: getOffsetDate(2),
@@ -199,16 +193,16 @@ export const getInitialTransactions = (userId: string = 'demo-user'): Transactio
       created_at: new Date().toISOString(),
       splits: [
         {
-          category: 'Tagihan, Listrik & Wifi',
+          category: 'Tagihan',
           category_icon: 'Zap',
           category_color: '#EAB308',
           percentage: 60,
           amount: 150000,
         },
         {
-          category: 'Transportasi & Bensin',
+          category: 'Transport',
           category_icon: 'Car',
-          category_color: '#06B6D4',
+          category_color: '#3B82F6',
           percentage: 40,
           amount: 100000,
         },

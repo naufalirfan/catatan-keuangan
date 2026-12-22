@@ -20,10 +20,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies & sync Capacitor
+      - name: Install dependencies, build offline bundle & sync Capacitor
         run: |
           npm ci
-          mkdir -p out
+          node scripts/build-static.mjs
           npx cap sync android
 
       - name: Configure Gradle Maven Central mirror

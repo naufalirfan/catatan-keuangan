@@ -57,26 +57,23 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/85 dark:bg-[#0a0e17]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <header className="sticky top-0 z-30 bg-white/90 dark:bg-[#0f0f0f]/90 backdrop-blur-md border-b border-slate-200 dark:border-[#222222] transition-colors">
       <div className="max-w-md md:max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
         
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 p-1 flex items-center justify-center transition-transform group-hover:scale-105">
+          <div className="w-9 h-9 rounded-lg bg-[#0007cd]/10 dark:bg-[#0007cd]/20 border border-[#0007cd]/40 p-1 flex items-center justify-center transition-all group-hover:scale-105 shadow-[0_0_12px_rgba(26,38,255,0.2)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/flying-money.png" alt="KashFolio" className="w-full h-full object-contain" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-slate-900 dark:text-white text-base tracking-tight">
+              <span className="font-bold text-slate-900 dark:text-white text-base tracking-tight">
                 Kash<span className="text-emerald-500">Folio</span>
               </span>
-              <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
-                PRO
-              </span>
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 -mt-0.5 hidden sm:block">
-              Nordic Smart Ledger
+            <p className="text-[10px] text-slate-500 dark:text-[#888888] -mt-0.5 hidden sm:block tracking-wide">
+              Catatan Keuangan Harian
             </p>
           </div>
         </Link>
@@ -87,11 +84,11 @@ export default function Navbar() {
           {/* Cloud / Local Sync Badge */}
           <div 
             title={isCloudConnected ? 'Tersinkron dengan Supabase Cloud' : 'Penyimpanan Offline Lokal Aktif'}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-[#181818] border border-slate-200 dark:border-[#222222] text-slate-600 dark:text-[#a8a8a8]"
           >
             {isCloudConnected ? (
               <>
-                <Cloud className="w-3.5 h-3.5 text-emerald-500" />
+                <Cloud className="w-3.5 h-3.5 text-[#00d4ff]" />
                 <span className="text-[11px] hidden xs:inline">Cloud</span>
               </>
             ) : (
@@ -107,7 +104,7 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label="Ganti Tema"
             title={darkMode ? "Beralih ke Mode Siang" : "Beralih ke Mode Malam"}
-            className="p-2.5 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+            className="p-2 rounded-lg text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#222222] transition-all"
           >
             {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
           </button>
@@ -117,17 +114,17 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setShowProfileMenu(!showProfileMenu)}
-                className="flex items-center gap-1.5 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="flex items-center gap-1.5 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-[#222222] transition-colors"
               >
                 {user.picture ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={user.picture}
                     alt={user.name}
-                    className="w-7 h-7 rounded-full border border-emerald-500/40 object-cover"
+                    className="w-7 h-7 rounded-lg border border-[#0007cd]/40 object-cover"
                   />
                 ) : (
-                  <div className="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-lg bg-[#0007cd] text-white font-medium text-xs flex items-center justify-center">
                     {user.name.charAt(0).toUpperCase()}
                   </div>
                 )}

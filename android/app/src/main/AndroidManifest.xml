@@ -52,6 +52,16 @@
             android:name=".DailyReminderReceiver"
             android:exported="false" />
 
+        <service
+            android:name=".KashFolioNotificationService"
+            android:label="KashFolio Auto-Catat QRIS &amp; Bank"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- Google AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

@@ -48,6 +48,11 @@ public class KashFolioNotificationService extends NotificationListenerService {
             Pattern.CASE_INSENSITIVE
     );
 
+    private static final Pattern TRANSPORT_WORD_PATTERN = Pattern.compile(
+            "\\b(tol|e-tol|etoll|kai|krl|mrt|lrt|commuter)\\b",
+            Pattern.CASE_INSENSITIVE
+    );
+
     @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
         if (sbn == null) return;
@@ -167,7 +172,7 @@ public class KashFolioNotificationService extends NotificationListenerService {
         }
         if (lower.contains("goride") || lower.contains("gocar") || lower.contains("grab") ||
                 lower.contains("pertamina") || lower.contains("bensin") || lower.contains("parkir") ||
-                lower.contains("tol") || lower.contains("kai")) {
+                TRANSPORT_WORD_PATTERN.matcher(lower).find()) {
             return "Transport";
         }
         if (lower.contains("pln") || lower.contains("listrik") || lower.contains("pulsa") ||

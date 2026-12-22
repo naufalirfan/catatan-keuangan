@@ -109,6 +109,7 @@ export default function AutoCatatCard() {
   const handleSaveAll = async () => {
     if (pending.length === 0 || savingAll) return;
     setSavingAll(true);
+    let savedCount = 0;
     try {
       for (const item of pending) {
         const acc = resolveAccount(item.source);
@@ -122,12 +123,22 @@ export default function AutoCatatCard() {
           time: item.time,
           note: `[Auto ${item.source}] ${item.note}`,
         });
+        window.KashFolioNative?.removePendingTransaction(item.id);
+        setPending((prev) => prev.filter((p) => p.id !== item.id));
+        savedCount++;
       }
-      window.KashFolioNative?.clearPendingTransactions();
-      const count = pending.length;
-      setPending([]);
-      setStatusMsg(`${count} transaksi otomatis berhasil dicatat!`);
-      setTimeout(() => setStatusMsg(null), 3500);
+      if (savedCount > 0) {
+        setStatusMsg(`${savedCount} transaksi otomatis berhasil dicatat!`);
+        setTimeout(() => setStatusMsg(null), 3500);
+      }
+    } catch (err) {
+      if (savedCount > 0) {
+        setStatusMsg(`${savedCount} transaksi dicatat, sisanya belum disimpan.`);
+        setTimeout(() => setStatusMsg(null), 3500);
+      } else if (err instanceof Error) {
+        setStatusMsg(err.message);
+        setTimeout(() => setStatusMsg(null), 3500);
+      }
     } finally {
       setSavingAll(false);
     }

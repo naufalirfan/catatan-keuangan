@@ -218,12 +218,14 @@ export default function DashboardPage() {
                     className={`text-sm font-extrabold ${
                       tx.type === 'income'
                         ? 'text-emerald-600 dark:text-emerald-400'
+                        : tx.type === 'transfer'
+                        ? 'text-indigo-600 dark:text-indigo-400'
                         : 'text-rose-600 dark:text-rose-400'
                     }`}
                   >
                     {isBalanceHidden
                       ? '••••'
-                      : `${tx.type === 'income' ? '+' : '-'}${formatRupiah(tx.amount)}`}
+                      : `${tx.type === 'income' ? '+' : tx.type === 'transfer' ? '⇄ ' : '-'}${formatRupiah(tx.amount)}`}
                   </span>
                   <button
                     type="button"

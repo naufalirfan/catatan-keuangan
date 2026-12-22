@@ -48,17 +48,11 @@ try {
     fs.rmSync(nextDir, { recursive: true, force: true });
   }
 
-  const nextBin = path.join(
-    rootDir,
-    'node_modules',
-    '.bin',
-    process.platform === 'win32' ? 'next.cmd' : 'next'
-  );
+  const nextCli = path.join(rootDir, 'node_modules', 'next', 'dist', 'bin', 'next');
 
-  const result = spawnSync(nextBin, ['build'], {
+  const result = spawnSync(process.execPath, [nextCli, 'build'], {
     cwd: rootDir,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
     env: {
       ...process.env,
       STATIC_EXPORT: 'true',

@@ -845,35 +845,52 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
       throw new Error('Batas 50 transaksi gratis telah tercapai. Aktifkan Mode PRO untuk pencatatan tanpa batas!');
     }
 
+    const matchedCat = categories.find(
+      (c) => c.name.toLowerCase() === txData.category.toLowerCase()
+    );
+
     const newTx: Transaction = {
       ...txData,
-      id: `tx-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
+      category_icon: txData.category_icon || matchedCat?.icon,
+      category_color: txData.category_color || matchedCat?.color,
+      id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       user_id: uid,
       created_at: new Date().toISOString(),
     };
 
-    // Update account balances automatically
-    const updatedAccounts = accounts.map((acc) => {
-      if (newTx.type === 'expense' && acc.id === newTx.account_id) {
-        return { ...acc, balance: acc.balance - newTx.amount };
+    // Update transactions & account balances using functional state updates
+    // so rapid/batch calls (e.g. Auto-Catat "Catat Semua") never drop prior items.
+    setTransactions((prev) => {
+      const next = [newTx, ...prev];
+      if (user && typeof window !== 'undefined') {
+        localStorage.setItem(STORAGE_KEYS.TRANSACTIONS(user.id), JSON.stringify(next));
       }
-      if (newTx.type === 'income' && acc.id === newTx.account_id) {
-        return { ...acc, balance: acc.balance + newTx.amount };
-      }
-      if (newTx.type === 'transfer') {
-        if (acc.id === newTx.account_id) {
-          return { ...acc, balance: acc.balance - newTx.amount };
-        }
-        if (acc.id === newTx.to_account_id) {
-          return { ...acc, balance: acc.balance + newTx.amount };
-        }
-      }
-      return acc;
+      return next;
     });
 
-    const newTxList = [newTx, ...transactions];
-    persistTransactions(newTxList);
-    persistAccounts(updatedAccounts);
+    setAccounts((prev) => {
+      const next = prev.map((acc) => {
+        if (newTx.type === 'expense' && acc.id === newTx.account_id) {
+          return { ...acc, balance: acc.balance - newTx.amount };
+        }
+        if (newTx.type === 'income' && acc.id === newTx.account_id) {
+          return { ...acc, balance: acc.balance + newTx.amount };
+        }
+        if (newTx.type === 'transfer') {
+          if (acc.id === newTx.account_id) {
+            return { ...acc, balance: acc.balance - newTx.amount };
+          }
+          if (acc.id === newTx.to_account_id) {
+            return { ...acc, balance: acc.balance + newTx.amount };
+          }
+        }
+        return acc;
+      });
+      if (user && typeof window !== 'undefined') {
+        localStorage.setItem(STORAGE_KEYS.ACCOUNTS(user.id), JSON.stringify(next));
+      }
+      return next;
+    });
 
     // Sync to Supabase in background if configured
     if (supabase && user) {

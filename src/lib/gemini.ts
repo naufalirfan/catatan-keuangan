@@ -3,8 +3,8 @@ import { AiConfig, ParsedAiTransaction } from '@/types/finance';
 const SYSTEM_INSTRUCTION = `Anda adalah asisten cerdas pencatat keuangan (Finance Tracker AI) berbahasa Indonesia.
 Tugas Anda adalah mengekstrak informasi transaksi keuangan dari input pengguna (teks bebas atau struk belanja) menjadi format JSON yang valid.
 
-Kategori pengeluaran yang umum: Makanan & Minuman, Transportasi & Bensin, Belanja & Kebutuhan, Tagihan Listrik & Wifi, Hiburan & Liburan, Kesehatan, Edukasi, Zakat/Sedekah, Lainnya.
-Kategori pemasukan yang umum: Gaji Bulanan, Freelance & Side Job, Bisnis, Investasi, Hadiah / THR, Pemasukan Lainnya.
+Kategori pengeluaran yang umum: Makan, Transport, Belanja, Tagihan, Hiburan, Lainnya.
+Kategori pemasukan yang umum: Gaji, Bonus / Hadiah, Pemasukan Lain.
 Akun pembayaran yang umum: BCA, Mandiri, BRI, BNI, GoPay, OVO, ShopeePay, DANA, Uang Tunai (Cash).
 
 Anda HARUS mengembalikan HANYA objek JSON tunggal dengan skema berikut tanpa backtick markdown di luar JSON:
@@ -67,27 +67,21 @@ export function parseTransactionLocally(text: string): ParsedAiTransaction {
   else if (lower.includes('tunai') || lower.includes('cash')) account = 'Uang Tunai (Dompet)';
 
   // Detect Category
-  let category = type === 'income' ? 'Pemasukan Lainnya' : 'Pengeluaran Lainnya';
+  let category = type === 'income' ? 'Pemasukan Lain' : 'Lainnya';
   if (type === 'income') {
-    if (lower.includes('gaji')) category = 'Gaji Bulanan';
-    else if (lower.includes('freelance') || lower.includes('proyek')) category = 'Freelance & Side Job';
-    else if (lower.includes('investasi') || lower.includes('dividen')) category = 'Dividen & Investasi';
-    else if (lower.includes('thr') || lower.includes('hadiah')) category = 'Hadiah / THR / Bonus';
+    if (lower.includes('gaji')) category = 'Gaji';
+    else if (lower.includes('thr') || lower.includes('hadiah') || lower.includes('bonus')) category = 'Bonus / Hadiah';
   } else if (type === 'expense') {
     if (lower.includes('makan') || lower.includes('kopi') || lower.includes('resto') || lower.includes('mie') || lower.includes('nasi') || lower.includes('ayam') || lower.includes('minum') || lower.includes('snack')) {
-      category = 'Makanan & Minuman';
-    } else if (lower.includes('bensin') || lower.includes('pertamax') || lower.includes('pertalite') || lower.includes('parkir') || lower.includes('tol') || lower.includes('grab') || lower.includes('gojek') || lower.includes('ojol')) {
-      category = 'Transportasi & Bensin';
+      category = 'Makan';
+    } else if (lower.includes('bensin') || lower.includes('pertamax') || lower.includes('pertalite') || lower.includes('parkir') || /\btol\b/.test(lower) || lower.includes('grab') || lower.includes('gojek') || lower.includes('ojol')) {
+      category = 'Transport';
     } else if (lower.includes('belanja') || lower.includes('indomaret') || lower.includes('alfamart') || lower.includes('supermarket') || lower.includes('sabun')) {
-      category = 'Belanja & Kebutuhan';
+      category = 'Belanja';
     } else if (lower.includes('listrik') || lower.includes('pln') || lower.includes('wifi') || lower.includes('indihome') || lower.includes('pulsa') || lower.includes('paket data') || lower.includes('tagihan')) {
-      category = 'Tagihan, Listrik & Wifi';
+      category = 'Tagihan';
     } else if (lower.includes('nonton') || lower.includes('bioskop') || lower.includes('game') || lower.includes('steam') || lower.includes('liburan') || lower.includes('netflix')) {
-      category = 'Hiburan & Liburan';
-    } else if (lower.includes('obat') || lower.includes('dokter') || lower.includes('apotek') || lower.includes('klinik')) {
-      category = 'Kesehatan & Obat';
-    } else if (lower.includes('sedekah') || lower.includes('infaq') || lower.includes('zakat') || lower.includes('donasi')) {
-      category = 'Zakat, Infaq & Sedekah';
+      category = 'Hiburan';
     }
   }
 
@@ -301,7 +295,7 @@ async function callGeminiApi(
       return {
         type: parsed.type || 'expense',
         amount,
-        category: parsed.category || 'Belanja & Kebutuhan',
+        category: parsed.category || 'Belanja',
         account: parsed.account || 'Uang Tunai (Dompet)',
         to_account: parsed.to_account || undefined,
         date: parsed.date || new Date().toISOString().split('T')[0],
@@ -457,7 +451,7 @@ async function callCustomEndpoint(
     return {
       type: parsed.type || 'expense',
       amount: Number(parsed.amount) || 0,
-      category: parsed.category || 'Pengeluaran Lainnya',
+      category: parsed.category || 'Lainnya',
       account: parsed.account || 'Uang Tunai (Dompet)',
       to_account: parsed.to_account || undefined,
       date: parsed.date || new Date().toISOString().split('T')[0],

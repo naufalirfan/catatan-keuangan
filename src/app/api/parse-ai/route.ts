@@ -10,7 +10,7 @@ Kembalikan HANYA format JSON valid tanpa markdown, tanpa teks pengantar, dengan 
 {
   "type": "expense" | "income" | "transfer",
   "amount": number (nominal angka bulat tanpa titik atau koma, contoh: 200000000),
-  "category": "Makanan & Minuman" | "Transportasi & Bensin" | "Belanja & Kebutuhan" | "Tagihan, Listrik & Wifi" | "Hiburan & Liburan" | "Kesehatan & Obat" | "Pendidikan" | "Zakat, Infaq & Sedekah" | "Gaji Bulanan" | "Freelance & Side Job" | "Dividen & Investasi" | "Hadiah / THR / Bonus" | "Pengeluaran Lainnya" | "Pemasukan Lainnya" | "Transfer Saldo",
+  "category": "Makan" | "Transport" | "Belanja" | "Tagihan" | "Hiburan" | "Lainnya" | "Gaji" | "Bonus / Hadiah" | "Pemasukan Lain" | "Transfer Saldo",
   "account": "Uang Tunai (Dompet)" | "Rekening BCA" | "Bank Mandiri" | "GoPay" | "OVO" | "ShopeePay" | "DANA",
   "to_account": string | null,
   "date": "YYYY-MM-DD",
@@ -47,7 +47,7 @@ function extractTransaction(content: string, inputFallback?: string) {
         return {
           type: parsed.type || 'expense',
           amount: amt,
-          category: parsed.category || 'Belanja & Kebutuhan',
+          category: parsed.category || 'Belanja',
           account: parsed.account || 'Uang Tunai (Dompet)',
           to_account: parsed.to_account || undefined,
           date: parsed.date || new Date().toISOString().split('T')[0],
@@ -102,16 +102,16 @@ function extractTransaction(content: string, inputFallback?: string) {
   }
 
   // Detect Category
-  let category = 'Belanja & Kebutuhan';
+  let category = 'Belanja';
   const lower = content.toLowerCase();
   if (lower.includes('kopi') || lower.includes('resto') || lower.includes('makan') || lower.includes('cafe') || lower.includes('mie') || lower.includes('ayam')) {
-    category = 'Makanan & Minuman';
+    category = 'Makan';
   } else if (lower.includes('spbu') || lower.includes('bensin') || lower.includes('pertamax') || lower.includes('ojol') || lower.includes('grab') || lower.includes('gojek')) {
-    category = 'Transportasi & Bensin';
+    category = 'Transport';
   } else if (lower.includes('pln') || lower.includes('listrik') || lower.includes('wifi') || lower.includes('pulsa')) {
-    category = 'Tagihan, Listrik & Wifi';
-  } else if (lower.includes('obat') || lower.includes('apotek') || lower.includes('klinik') || lower.includes('dokter')) {
-    category = 'Kesehatan & Obat';
+    category = 'Tagihan';
+  } else if (lower.includes('bioskop') || lower.includes('netflix') || lower.includes('spotify') || lower.includes('game')) {
+    category = 'Hiburan';
   }
 
   return {

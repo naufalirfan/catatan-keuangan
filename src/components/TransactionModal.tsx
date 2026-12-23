@@ -41,9 +41,17 @@ export default function TransactionModal({ isOpen, onClose, initialType = 'expen
   // Split transaction state
   const [isSplit, setIsSplit] = useState(false);
   const [splits, setSplits] = useState<Array<{ category: string; amount: number; percentage: number }>>([
-    { category: 'Tagihan, Listrik & Wifi', amount: 0, percentage: 60 },
-    { category: 'Transportasi & Bensin', amount: 0, percentage: 40 },
+    { category: 'Tagihan', amount: 0, percentage: 60 },
+    { category: 'Transport', amount: 0, percentage: 40 },
   ]);
+
+  const getLocalToday = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -51,7 +59,7 @@ export default function TransactionModal({ isOpen, onClose, initialType = 'expen
       setAmount('');
       setIsSplit(false);
       const today = new Date();
-      setDate(today.toISOString().split('T')[0]);
+      setDate(getLocalToday());
       setTime(today.toTimeString().slice(0, 5));
       setNote('');
 
@@ -174,15 +182,15 @@ export default function TransactionModal({ isOpen, onClose, initialType = 'expen
         account_name: acc ? acc.name : 'Rekening',
         to_account_id: type === 'transfer' ? toAccount : undefined,
         to_account_name: toAcc ? toAcc.name : undefined,
-        date: date || new Date().toISOString().split('T')[0],
+        date: date || getLocalToday(),
         time: time || '12:00',
         note: note.trim() || (type === 'transfer' ? `Transfer ke ${toAcc?.name}` : isSplit ? 'Bagi transaksi beberapa kategori' : selectedCategory),
         splits: splitPayload,
       });
 
       confetti({
-        particleCount: 50,
-        spread: 60,
+        particleCount: 40,
+        spread: 55,
         origin: { y: 0.8 },
       });
 
@@ -206,7 +214,7 @@ export default function TransactionModal({ isOpen, onClose, initialType = 'expen
             <span className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
               <Plus className="w-4 h-4" />
             </span>
-            Catat Transaksi Manual
+            Catat Transaksi
           </h2>
           <button
             onClick={onClose}
